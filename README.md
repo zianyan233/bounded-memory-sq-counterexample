@@ -1,5 +1,7 @@
 # A Square Counterexample to a Statistical Query Criterion for Bounded-Memory Learning
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144959.svg)](https://doi.org/10.5281/zenodo.25144959)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Preprint
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Formal proof](lean/SquareSQ/Growth.lean) · [Source and scope audit](AUDIT.md) · [Independent check](review/REVIEW.md) · [Exact checks](verification/exact.py)
