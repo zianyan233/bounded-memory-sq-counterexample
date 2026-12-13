@@ -1,0 +1,8 @@
+{'s': 1, 't': 1, 'N': 12, 'pairs': 132, 'min_ppb': 971691855, 'digest': '81714046b59cb5eda070263a3d8a22dc38113bb5c5310ad82094cb5e3b0e9bca'}
+{'s': 2, 't': 2, 'N': 96, 'pairs': 9120, 'min_ppb': 961548952, 'digest': '37232096878060325957af8413fe49b2681c4a9ad278bec293c65b6876843d7e'}
+{'s': 2, 't': 4, 'N': 768, 'pairs': 589056, 'min_ppb': 963360596, 'digest': '5d684e92ac53cb3885b55c00541f8d2e77ff337e21b623811b1446edbf20acdf'}
+
+real	0m1.750s
+user	0m1.720s
+sys	0m0.021s
+exit=0

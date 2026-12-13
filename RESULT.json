@@ -1,0 +1,35 @@
+{
+  "status": "SOLVED",
+  "headline": "A square, uniformly separated counterexample to the polynomial necessity direction of NeurIPS 2020 Conjecture 1 as printed.",
+  "scope": "Negative answer to the printed equivalence via its necessity direction. No refutation of Theorems 1–2, no general query-algorithm separation, and no rejection here of independent subpolynomial dimension ceilings for each subpolynomial radius.",
+  "theorems": [
+    "SquareSQ.separation",
+    "SquareSQ.violates_coupled",
+    "SquareSQ.upper_neighborhood",
+    "SquareSQ.one_pass",
+    "SquareSQ.symmetric",
+    "SquareSQ.separated"
+  ],
+  "lean_files": [
+    "lean/SquareSQ.lean",
+    "lean/SquareSQ/Average.lean",
+    "lean/SquareSQ/Decoder.lean",
+    "lean/SquareSQ/Dimension.lean",
+    "lean/SquareSQ/Estimates.lean",
+    "lean/SquareSQ/Growth.lean",
+    "lean/SquareSQ/Matrix.lean",
+    "lean/SquareSQ/Profile.lean",
+    "lean/SquareSQ/Storage.lean"
+  ],
+  "verify_cmd": "bash verification/replay.sh",
+  "offline_verify_cmd": "bash verification/replay.sh --local",
+  "exact_cmd": "python3 verification/exact.py",
+  "lean_version": "4.33.1",
+  "axiom_probe_count": 102,
+  "replayed_exit_code": 0,
+  "origin": "Alon Gonen, Shachar Lovett, Michal Moshkovitz. Towards a Combinatorial Characterization of Bounded-Memory Learning. NeurIPS 2020, Conjecture 1, p. 3.",
+  "origin_url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/665d5cbb82b5785d9f344c46417c6c36-Paper.pdf#page=3",
+  "review": "Independent internal mathematical audit, clean replay and separate inclusion–exclusion checker passed. Not external peer review or a claim of priority.",
+  "independent_cmd": "python3 review/independent.py",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

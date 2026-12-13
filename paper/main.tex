@@ -1,0 +1,216 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A Square Counterexample to a Statistical Query Criterion for Bounded-Memory Learning},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\C}{\mathcal C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\SQ}{\operatorname{SQ}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.075}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A Square Counterexample to a Statistical Query\\[4pt]
+Criterion for Bounded-Memory Learning\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}
+\end{center}
+\begin{abstract}
+We disprove the necessity direction of Gonen, Lovett and Moshkovitz's Conjecture~1 as stated at NeurIPS 2020. In our family both the number of concepts and the number of examples equal $N$, the example law is uniform, and the label matrix is symmetric with all distinct rows and columns at relative distance at least $1/6$. A deterministic one-pass learner identifies the entire target with probability at least $13/16$ using $O(\log N)$ bits and $O(\log^3 N)$ samples. Yet the statistical query dimension at the original law is at least $2^{\Omega(\sqrt{\log N})}$. The discrepancy holds at fixed error and at error of order $1/\log N$. We also distinguish two possible relaxations of the proposed criterion: tying the neighborhood radius to a subpolynomial dimension bound still fails, whereas allowing a larger independent subpolynomial bound gives a different test. The construction, one-pass guarantee and dimension bounds are formalized in Lean.
+\end{abstract}
+
+\section{Question and answer}
+Fix a finite domain $\X$, a class $\C\subseteq\{-1,1\}^{\X}$ and a known distribution $P$ on $\X$. A learner processes independent examples $(x,h(x))$ with $x\sim P$ and unknown $h\in\C$. Its only persistent information is a state from a set of size at most $2^B$. The transition at each time may depend on that time; the maps themselves do not count as memory. Success at error $\varepsilon$ means that, for each target, with probability at least $2/3$ the output has $P$-error at most $\varepsilon$. These are the conventions of \cite[pp.~2--3]{glm} and \cite[Appendix~A]{supp}. On a growing family, the resource bounds in Definition~1 of \cite{glm} are
+\begin{equation}\label{eq:resources}
+ m=(|\C|/\varepsilon)^{o(1)},\qquad
+ B=o\big(\log |\C|\,[\log |\X|+\log(1/\varepsilon)]\big).
+\end{equation}
+For $\mu\ge1$, let $\mathcal P_\mu(P)$ consist of all probability laws $Q$ with
+$P(x)/\mu\le Q(x)\le\mu P(x)$ at every point. By Definition~3 of \cite{supp}, $\SQ_Q(\C)$ is the largest $k$ admitting $k$ distinct concepts with
+\[
+       |\E_Q[h_i(x)h_j(x)]|\le 1/k \quad (i\ne j).
+\]
+The necessity direction of \cite[Conjecture~1, p.~3]{glm}, also \cite[Conjecture~7, p.~4]{pre}, proposes that learnability under \eqref{eq:resources} implies
+\begin{equation}\label{eq:question}
+       \sup_{Q\in\mathcal P_{\mathrm{poly}(1/\varepsilon)}(P)}
+       \SQ_Q(\C)\le \mathrm{poly}(1/\varepsilon).
+\end{equation}
+We interpret a polynomial in the displayed variable in the usual family sense: its coefficients and degree do not vary with the member of the family. The counterexample works for every choice of the radius at least one, even radius one. The learner is required to work at $P$, not at all the reweighted laws.
+
+\begin{theorem}\label{thm:main}
+For each integer $s\ge1$ there is a symmetric sign matrix with
+$N=3s^2 2^{s^2+s}$ rows and columns. Its rows are $N$ distinct concepts under the uniform column law $P$, and any two distinct rows, or columns, disagree on at least one sixth of their entries. There is a deterministic proper one-pass learner using at most $49s^2$ bits and $225s^6$ samples whose probability of exact identification is at least $13/16$ for every target. Nevertheless $\SQ_P(\C)\ge2^s$.
+\end{theorem}
+
+\newpage
+\begin{corollary}\label{cor:main}
+The implication \eqref{eq:question} is false for fixed $\varepsilon=1/100$ and also for $\varepsilon_s=1/(s^2+4)$. In the latter case $1/\varepsilon_s=N^{o(1)}$.
+\end{corollary}
+\begin{proof}
+We have $s^2\le\log_2 N\le4s^2$, using $3s^2\le 2^{2s^2}$. The sample and memory bounds in Theorem~\ref{thm:main} are respectively polynomial and linear in $\log N$, so \eqref{eq:resources} holds in both cases. For any fixed $A,p>0$, $A(s^2+4)^p<2^s$ eventually. Since $P\in\mathcal P_\mu(P)$ at every radius, even allowing the radius to depend arbitrarily on $s$ cannot help.
+\end{proof}
+
+In particular, the same construction handles both a single prescribed error and a sequence tending to zero. It is not a diagonal choice of a different family for each degree of the polynomial.
+
+The sparse parity example in \cite[Example~2]{glm} uses parities on $k$ coordinates of an $n$-bit input with $k\ll n$. Its number of hypotheses is subpolynomial in its domain size and many columns coincide. The point here is to keep both sides equally large without repeated or nearly repeated rows or columns. One part of each row exposes a short parity after guessing two indices, another transmits one message coordinate at a time, and a third makes the messages far apart. The third part will also make large dimension witnesses possible after reweighting.
+
+\section{The three-tag matrix}
+For now let $s,t\ge1$ be independent. Both row and column sets are
+\[
+  \F^s\times\F^t\times[t]\times\mathbb Z/3\mathbb Z,
+  \qquad [t]=\{1,\dots,t\}.
+\]
+Write $r=(a,w,i,b)$ and $x=(u,v,j,c)$. The label is $h_r(x)=(-1)^{L(r,x)}$ with the bit
+\begin{equation}\label{eq:matrix}
+ L(r,x)=a\cdot u+
+ \begin{cases}
+    1+w\cdot v, & c=b,\\
+    v_i,        & c=b+1,\\
+    w_j,        & c=b+2 .
+ \end{cases}
+\end{equation}
+The dots and the outer addition are over $\F$. The tag comparisons are modulo three. We call $a$ the key and $w$ the message. Interchanging $r$ and $x$ swaps the last two cases and preserves the first, so the matrix is symmetric. In the next proofs the example is uniform on the whole product.
+
+\begin{lemma}\label{lem:distance}
+Distinct keys give exactly half disagreements. Any two distinct rows disagree with probability at least $1/6$.
+\end{lemma}
+\begin{proof}
+For different keys, condition on $v,j,c$. The difference is a nonconstant affine bit in $u$, hence balanced by flipping one coordinate. For equal keys and equal tags, different messages give a nonzero linear form in $v$ on the first layer. If the messages also agree, different indices give $v_i+v_{i'}$ on the second layer. Either case gives half disagreements on a layer of mass $1/3$.
+
+For distinct tags, interchange the rows if necessary so that $b=b'+1$. On $c=b$ the difference is $1+w\cdot v+v_{i'}$. The constant one matters: the difference is either identically one or balanced. This proves the claim.
+\end{proof}
+Consequently any fixed $(w,i,b)$ gives $2^s$ orthogonal sign rows by varying $a$. This proves the uniform dimension lower bound.
+
+\newpage
+\section{Decoding in a single pass}
+Run through all $3t$ guesses $(\hat b,\hat i)$ in a fixed order, whether or not earlier guesses passed. For each guess consume three fresh consecutive blocks of respective lengths
+\[
+ T=4(s+4),\qquad D=3t(t+4),\qquad V=4(5t+s+4).
+\]
+The incumbent starts as any row. In the following description $y$ is the observed label bit, not the sign.
+
+\paragraph{Recover a key.}
+For an example in the first block with $c=\hat b+1$, store $(u,y+v_{\hat i})$. For every other example store the zero vector paired with zero. At the end of the block choose a key $\hat a$ solving all $T$ dot-product equations, using any fixed selection rule; return the zero key if inconsistent. This is a single transition on the stored state, not a second access to the examples.
+
+\paragraph{Read a message.}
+Initialize $\hat w=0$. For each example in the second block with $c=\hat b+2$, replace $\hat w_j$ by $y+\hat a\cdot u$. All other coordinates stay as they were.
+
+\paragraph{Check and retain.}
+The proposed row is $(\hat a,\hat w,\hat i,\hat b)$. Mark it rejected on any mistake in the third block. Replace the incumbent by this row if and only if it was never rejected. Output the final incumbent.
+
+\begin{lemma}\label{lem:fail}
+The probability of a wrong output is at most $3/16$, uniformly in the target.
+\end{lemma}
+\begin{proof}
+The true guess always occurs. At that guess every stored equation holds for $a$. Each fixed different key violates a single equation with probability $1/6$: with probability $1/3$ the tag is right and then the difference of the two keys has a balanced dot product with $u$. The probability of a spurious surviving key is thus at most
+\[
+  2^s (5/6)^T\le 2^s 2^{-(s+4)}=1/16,
+\]
+using $(5/6)^4<1/2$. At the true guess each given message position is written on an example with probability $1/(3t)$. If the key was correct, every such write is correct. The probability of any missed position is at most
+\[
+ t(1-1/(3t))^D\le t\,2^{-(t+4)}\le1/16 .
+\]
+Indeed, $(1-1/n)^n(1+1/n)^n\le1$ and $(1+1/n)^n\ge2$ for integers $n\ge1$.
+
+Finally take a union over \emph{all} guesses and \emph{all} wrong rows, not just those chosen by the first two phases. By Lemma~\ref{lem:distance}, the probability that some such row passes a validation block is at most
+\[
+ (3t)^2 2^{s+t}(5/6)^V
+ \le 2^{5t+s}2^{-(5t+s+4)}=1/16,
+\]
+since $3t\le2^{2t}$. If none of these three bad events occurs, the true guess proposes the target, which necessarily passes; it can never be overwritten by a different row. This reasoning needs only the iid law within each tested block. It never conditions on an adaptively selected hypothesis.
+\end{proof}
+
+\begin{proof}[Resource bounds and completion of Theorem~\ref{thm:main}]
+A state can hold the incumbent, all $T$ compressed rows, the proposal in progress and a validation bit. Each row index takes at most $3t+s$ bits, so this is at most
+\[
+       B=2(3t+s)+(s+1)T+1
+\]
+bits. All guesses, phase boundaries and positions are fixed by time. The fixed inter-phase operations can be composed with adjacent transitions. The number of examples read once is $m=3t(T+D+V)$. For any longer stream the learner can ignore the suffix. Substituting $t=s^2$ gives
+\[
+ B=10s^2+22s+17\le49s^2,\qquad
+ m=9s^6+96s^4+24s^3+96s^2\le225s^6.
+\]
+This proves the theorem with Lemma~\ref{lem:fail} and the orthogonal rows above.
+\end{proof}
+
+\newpage
+\section{What changing the neighborhood does}
+We examine two readings that replace the polynomial ceiling in \eqref{eq:question} by a subpolynomial function of the family size. They are not interchangeable. The prose before Conjecture~1 mentions $\mu,d=N^{o(1)}$, whereas the displayed condition uses polynomials in $1/\varepsilon$. The latter is stronger at the error scales in Corollary~\ref{cor:main}: a constant or a fixed power of $\log N$ is subpolynomial, but the converse fails.
+
+\begin{proposition}\label{prop:coupled}
+For every integer $2\le d<2^t$, there is $Q\in\mathcal P_d(P)$ with $\SQ_Q(\C)\ge d+1$.
+\end{proposition}
+\begin{proof}
+Let the density $\rho=Q/P$ be $3-2/d$ on $c=0$ and $1/d$ on the other two tags. Its mean is one. Its maximum is at most $d$ because $(d-1)(d-2)\ge0$, and its minimum is $1/d$. Take $d+1$ rows with $b=0$, a fixed key and index, and distinct messages. On $c=0$ every distinct pair has correlation zero, by the nonzero linear difference of their messages. The remaining two layers together have $Q$-mass $2/(3d)$, which is at most $1/(d+1)$. This is the threshold for the full witness, not just for $d$ of its rows.
+\end{proof}
+
+It follows that even a single bound $d_s=N^{o(1)}$ simultaneously used as integer radius and dimension ceiling does not work: eventually $d_s<2^{s^2}$, and $d_s=1$ is covered at the center. Larger radii with the same ceiling also fail. The witness law here may depend on $d_s$; no common tilted law for every radius is needed.
+
+\begin{proposition}\label{prop:upper}
+For every real $\mu\ge1$ and every $Q\in\mathcal P_\mu(P)$,
+\[
+               \SQ_Q(\C)\le 18\mu t 2^s .
+\]
+\end{proposition}
+\begin{proof}
+Take a witness of size $k\ge1$ and group its rows by $(b,i,a)$. In a group of size $r$, all rows agree on $c=b+1$, of $Q$-mass at least $1/(3\mu)$. Write $S$ for their sum as sign functions. Then
+\[
+       r^2/(3\mu)\le\E_Q[S^2]\le r + r(r-1)/k \le 2r .
+\]
+Every group thus has size at most $6\mu$. There are $3t2^s$ groups.
+\end{proof}
+
+For $t=s^2$, if the radius is $N^{o(1)}$, the last bound is also $N^{o(1)}$ but can be much larger than the radius. Thus this example does \emph{not} refute a version allowing an independent, arbitrarily larger subpolynomial ceiling. It also does not contradict the quantitative bounds of \cite[Theorems~1--2]{glm}. In particular their necessary estimate contains a term exponential in the square root of the bit budget, precisely the scale present here. The quantity in \eqref{eq:question} is a dimension, not a count of all possible statistical queries or an impossibility of learning with arbitrary tolerances.
+
+\paragraph{Which parameters are fixed?}
+A fixed radius and a fixed dimension ceiling already fail at $Q=P$. The same is true for a ceiling bounded by any fixed polynomial in the actual number of samples, bits and inverse error of this learner, even if the radius grows. In contrast, a ceiling such as $18\mu s^2 2^s$ need not be polynomial in any of these three parameters. The order of quantifiers matters: this example allows such a ceiling \emph{for each} subpolynomial radius sequence, not one subpolynomial ceiling that works \emph{for all} such sequences. The latter would fail by taking the radius equal to the proposed ceiling, rounded up to the next integer. All of these statements concern the necessity direction; no conclusion on sufficiency is needed to disprove the equivalence.
+
+\newpage
+\section{Verification}
+The Lean development gives two distinct checks on the learner. First, the deterministic decoder is correct off three explicit bad events. Uniform counting on the finite product of all time slots bounds their probability. Second, a machine whose individual updates receive only the current state and one labeled example is shown to implement exactly that decoder. Its state set embeds into the claimed bit cube. Slots are indexed by guess, phase and offset; concatenation is in the fixed order of the machine. No learner transition sees the target or the discarded input symbols. The statements \texttt{SquareSQ.separation}, \texttt{SquareSQ.violates\_coupled} and \texttt{SquareSQ.upper\_neighborhood} give the main separation and the two neighborhood bounds.
+
+An independent integer program stores the matrix as bit masks. It checks every pair of rows and all specified tilts at small sizes. For each target it counts all input streams without sampling. It first propagates counts on sets of surviving keys under the successive equation constraints, using the least survivor and a zero fallback. For each candidate key it propagates counts on partial message values. A proposal with $A$ agreements has exactly $A^V$ passing validation strings. If a guess has $p$ passing blocks in total, $q$ of them passing for the true row, and $M=N^{T+D+V}$ possible blocks, the number of correct incumbents out of $L$ prior streams updates as
+\[
+                   C' = C(M-p)+Lq,\qquad L'=LM .
+\]
+These counts are exact for the indicated fixed tie break; the proof permits every deterministic selection of a consistent key. The table gives worst-target success rounded \emph{down} to nine decimal places. The middle row also tests unequal auxiliary dimensions $t\ne s^2$.
+\begin{center}
+\begin{tabular}{ccrrc}
+$s$ & $t$ & $N$ & $m$ & Minimum success, rounded down\\ \hline
+1 & 1 & 12  & 225  & 0.971691855\\
+2 & 2 & 96  & 744  & 0.961548952\\
+2 & 4 & 768 & 2688 & 0.963360596
+\end{tabular}
+\end{center}
+The program checks the construction, not the asymptotic conclusion by extrapolation.
+
+\begin{thebibliography}{9}
+\bibitem{glm} A.~Gonen, S.~Lovett, and M.~Moshkovitz.
+\href{https://proceedings.neurips.cc/paper_files/paper/2020/file/665d5cbb82b5785d9f344c46417c6c36-Paper.pdf}{Towards a Combinatorial Characterization of Bounded-Memory Learning}.
+\emph{Advances in Neural Information Processing Systems} 33, 2020.
+\bibitem{supp} A.~Gonen, S.~Lovett, and M.~Moshkovitz.
+\href{https://proceedings.neurips.cc/paper_files/paper/2020/file/665d5cbb82b5785d9f344c46417c6c36-Supplemental.pdf}{Supplementary material} to \cite{glm}, Appendix~A, p.~12, 2020.
+\bibitem{pre} A.~Gonen, S.~Lovett, and M.~Moshkovitz.
+\href{https://arxiv.org/abs/2002.03123v1}{Towards a combinatorial characterization of bounded memory learning}.
+arXiv:2002.03123v1, 2020.
+\end{thebibliography}
+\end{document}

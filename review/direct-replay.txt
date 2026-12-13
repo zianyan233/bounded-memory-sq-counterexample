@@ -1,0 +1,32 @@
+exact: output matches
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Average passed
+Matrix passed
+Dimension passed
+Decoder passed
+Estimates passed
+Storage passed
+Growth passed
+Profile passed
+SquareSQ.label_injective ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.symmetric ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.separated ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.uniform_SQ ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.coupled_radius ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.exact_recovery ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.stream_length ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.run_correct ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.store_card ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.one_pass ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.sample_bound ['Quot.sound', 'propext']
+SquareSQ.bit_bound ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.separation ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.violates_coupled ['Classical.choice', 'Quot.sound', 'propext']
+SquareSQ.upper_neighborhood ['Classical.choice', 'Quot.sound', 'propext']
+102 theorems checked; only standard axioms.
+kernel report: exact match
+
+real	0m33.830s
+user	0m37.878s
+sys	0m7.652s
+exit=0

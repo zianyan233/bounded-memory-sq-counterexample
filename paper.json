@@ -1,0 +1,27 @@
+{
+  "title": "A Square Counterexample to a Statistical Query Criterion for Bounded-Memory Learning",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "The necessity direction of the printed bounded-memory conjecture of Gonen, Lovett and Moshkovitz fails even for a symmetric square binary classification matrix and a known uniform input law. A deterministic one-pass learner recovers every target with probability at least 13/16 using O(log N) bits and polylogarithmically many samples, while SQ dimension at the uniform law grows faster than any fixed polynomial in the inverse error for the tolerances stated in the paper. This concerns the printed conjecture, not their established theorems or an alternative with separately relaxed subpolynomial bounds.",
+  "verification": "Lean 4.33.1 + Mathlib, eight modules and 102 standard-only axiom reports. Independent inclusion–exclusion and integer dynamic-program replay provided.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting, and formal verification. Independent preprint, not a peer-reviewed conference publication.",
+  "sourceVenue": "NeurIPS 2020",
+  "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2020/file/665d5cbb82b5785d9f344c46417c6c36-Paper.pdf#page=3",
+  "problemSources": [
+    {
+      "label": "NeurIPS 2020 · Conjecture 1, p. 3",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/file/665d5cbb82b5785d9f344c46417c6c36-Paper.pdf#page=3"
+    }
+  ]
+}
